@@ -1,0 +1,14 @@
+# Example ConfigMap that triggers S3 bucket creation
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: my-app-storage
+  annotations:
+    aws-operator/s3-bucket: "my-app-data-bucket-12345"
+    aws-operator/s3-region: "us-west-2"
+    aws-operator/managed: "true"  # Delete bucket when ConfigMap is deleted
+data:
+  app-config: |
+    storage:
+      type: s3
+      bucket: my-app-data-bucket-12345
